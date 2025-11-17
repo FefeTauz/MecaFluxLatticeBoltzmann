@@ -2,10 +2,13 @@ import numpy as np
 from initialisation import *
 
 def feq(i,u,p, c=1):
-    return W[i]*p*(1+3*u[i]/c +(9/2)*(u[i]**2)-(3/2)*np.dot(u,u))
+    return W[i]*p*(1+3*(np.dot(u,Vect_unit[i]))/c +(9/2)*(np.dot(u,Vect_unit[i]))**2-(3/2)*np.dot(u,u))
 
 def u(f,p, c=1):
-    return (1/p)*np.array([f[i]*c for i in range(9)])
+    Vx= np.sum((1/p)*[f[i]*c*cxs[i] for i in range(9)])
+    Vy=np.sum((1/p)*[f[i]*c*cys[i] for i in range(9)])
+    return np.array([Vx,Vy])
+
     
 def p(f): 
     return np.sum(f)
