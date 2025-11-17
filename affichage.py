@@ -18,7 +18,7 @@ def vitesse_vectorielle_a_couleur(tableau_vitesses_2d, nom_colormap='jet', mode_
     V_carre = Vx**2 + Vy**2
     normes = np.sqrt(V_carre)
     
-    # --- 2. Normalisation des normes ---
+    # Normalisation des normes ---
     v_min = np.min(normes)
     v_max = np.max(normes)
     
