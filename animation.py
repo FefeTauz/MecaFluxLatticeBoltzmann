@@ -1,22 +1,26 @@
-import affichage.py
+from affichage import * 
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib import cm
 from matplotlib.colors import Normalize
+from matplotlib.animation import FuncAnimation
 
-def animate_pendulum(liste_tab_vitesse2D,dt):
+def animate(liste_tab_vitesse2D,dt):
     fig, ax = plt.subplots()
 
 
-    
+    image1=vitesse_vectorielle_a_couleur(liste_tab_vitesse2D[0])
+    img =ax.imshow(image1)
 
     def init():
-        return plt.imshow(vitesse_vectorielle_a_couleur(liste_tab_vitesse2D[0]))
-    
+        img.set_data(image1)
+        return img
 
     def update(frame):
-        return plt.imshow(vitesse_vectorielle_a_couleur(liste_tab_vitesse2D[frame]))
 
+        image_prime=(vitesse_vectorielle_a_couleur(liste_tab_vitesse2D[frame]))
+        img.set_data(image_prime)
+        
     N=len(liste_tab_vitesse2D)
     ani = FuncAnimation(fig, update, frames=[i for i in range(N)],interval = dt,
                         init_func=init, blit=True) #anime l'écoulement
@@ -24,32 +28,57 @@ def animate_pendulum(liste_tab_vitesse2D,dt):
     ani.save("animation.gif", writer="pillow")
 
 
-def ecoulement_tourbillon(H=100, L=150, force=0.5):
-    """Génère un champ de vitesse de type tourbillon centré."""
-    
-    # Créer les coordonnées centrées
-    x_center, y_center = L / 2, H / 2
-    X, Y = np.meshgrid(np.arange(L), np.arange(H))
-    
-    R_x = X - x_center
-    R_y = Y - y_center
-    
-    # Calculer la distance radiale
-    R = np.sqrt(R_x**2 + R_y**2)
-    
-    # Éviter la division par zéro au centre
-    R[R == 0] = 1e-6
-    
-    # Vitesse tangentielle (irrotationnel : Vt ∝ 1/R)
-    # Vx = -Vy * (R_y/R); Vy = Vx * (R_x/R)
-    Vx = -force * R_y / (R**2)
-    Vy = force * R_x / (R**2)
-    
-    # Limiter la vitesse près du centre pour la visualisation
-    Vx = np.clip(Vx, -1.5, 1.5)
-    Vy = np.clip(Vy, -1.5, 1.5)
-    
-    return np.stack((Vx, Vy), axis=-1)
 
-# Exemple d'appel :
-# tableau_tourbillon = ecoulement_tourbillon()
+def tourbillon(
+    nb_frames=10, 
+    N=25, 
+    amplitude_initiale=5.0, 
+    temps_attenuation=50.0
+):
+    """
+    Génère l'évolution d'un tourbillon avec une structure de données spécifique.
+    
+    RENVOIE :
+    Une liste. 
+    Chaque élément de la liste [t] est un tableau NumPy 2D de shape (N, N).
+    Chaque élément [i, j] de ce tableau 2D est un tuple (Vx, Vy).
+    
+    Structure de retour : List[ np.ndarray(shape=(N,N), dtype=object) ]
+    """
+    
+    # 1. Créer la grille de coordonnées (constante)
+    x_coords = np.linspace(-5, 5, N)
+    y_coords = np.linspace(-5, 5, N)
+    X, Y = np.meshgrid(x_coords, y_coords)
+    
+    # Initialiser la liste finale
+    evolution_du_champ = []
+    
+    # 2. Boucle sur le temps (pour chaque frame)
+    for t in range(nb_frames):
+        
+        # 3. Calculer les champs Vx et Vy (comme tableaux de nombres)
+        amplitude = amplitude_initiale * np.exp(-t / temps_attenuation)
+        Vx_array = -Y * amplitude
+        Vy_array = X * amplitude
+        
+        # 4. Combiner Vx et Vy dans un seul tableau 3D (N, N, 2)
+        # C'est une étape intermédiaire pratique
+        champ_3d = np.dstack((Vx_array, Vy_array))
+        
+        '''# 5. Créer le tableau 2D (N, N) qui contiendra les tuples
+        #    Il DOIT être de type 'object' pour stocker des objets Python (tuples)
+        frame_array_tuples = np.empty((N, N), dtype=object)
+        
+        # 6. Remplir ce tableau 2D avec les tuples
+        #    (C'est l'étape qui crée la structure demandée)
+        #    .flat permet d'itérer sur toutes les cellules
+        #    reshape(-1, 2) transforme le tableau 3D en une liste de paires [Vx, Vy]
+        frame_array_tuples.flat = [tuple(v) for v in champ_3d.reshape(-1, 2)]
+            
+        # 7. Ajouter ce tableau 2D (rempli de tuples) à notre liste'''
+        evolution_du_champ.append(champ_3d)
+    return evolution_du_champ
+
+tourb=tourbillon()
+animate(tourbillon(),0.1)
