@@ -16,18 +16,18 @@ def vitesse_vectorielle_a_couleur(tableau_vitesses_2d, nom_colormap='jet', mode_
     
     # Calculer la norme
     V_carre = Vx**2 + Vy**2
-    magnitudes = np.sqrt(V_carre)
+    normes = np.sqrt(V_carre)
     
-    # --- 2. Normalisation des Magnitudes ---
-    v_min = np.min(magnitudes)
-    v_max = np.max(magnitudes)
+    # --- 2. Normalisation des normes ---
+    v_min = np.min(normes)
+    v_max = np.max(normes)
     
     if v_max == v_min:
         print("Avertissement : Toutes les vitesses sont identiques. Couleurs uniformes.")
-        normalisation = np.full_like(magnitudes, 0.5) 
+        normalisation = np.full_like(normes, 0.5) 
     else:
-        # Échelle linéaire des magnitudes entre 0 et 1 (0 = lent, 1 = rapide)
-        normalisation = (magnitudes - v_min) / (v_max - v_min)
+        # Échelle linéaire des normes entre 0 et 1 (0 = lent, 1 = rapide)
+        normalisation = (normes - v_min) / (v_max - v_min)
 
     # Application de la Colormap ---
     colormap = cm.get_cmap(nom_colormap)
