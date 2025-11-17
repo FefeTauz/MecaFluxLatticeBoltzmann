@@ -5,3 +5,5 @@ lundi 10h45 : Creation des fonctions feq ; u ; p (Hugo et Felix P)
 lundi 11h00 : Creation des fonctions diffusion ; collision (Mathis)
 
 lundi 9h40-11h30 : création fonction affichage (Félix T, Lucas, Roman)
+
+lundi 13h45-15h30 : tests sur les fonctions et modification des fonctions u
