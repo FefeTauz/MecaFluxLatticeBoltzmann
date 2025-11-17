@@ -1,14 +1,21 @@
 import numpy as np
 from initialisation import *
 
-def feq(i,u,p, c=1):
-    return W[i]*p*(1+3*u[i]/c +(9/2)*(u[i]**2)-(3/2)*np.dot(u,u))
-
-def u(f,p, c=1):
-    return (1/p)*np.array([f[i]*c for i in range(9)])
-    
 def p(f): 
     return np.sum(f)
+
+def u(f,p, c=1):
+    vx = 0
+    vy = 0
+    for i in range(9):
+        vx = vx + c*f[i]*cxs[i]
+        vy = vy + c*f[i]*cys[i]
+    vx = vx/p
+    vy = vy/p
+    return np.array([vx,vy])
+    
+def feq(i,u,p, c=1):
+    return W[i]*p*(1+3*np.dot(u,cxys[i])/c +(9/2)*(np.dot(u,cxys[i])**2)-(3/2)*np.dot(u,u)/(c**2))
 
 def diffusion(f_tab):
     for (i,cx,cy) in zip(range(9),cxs,cys):
@@ -18,7 +25,7 @@ def diffusion(f_tab):
 
 def liquid_collision(f_tab, tau):
     f_eq = np.zeros(f_tab.shape)
-    for (x,y) in f_tab.shape:
+    for (x,y) in zip(range(f_tab.shape[0]),range(f_tab.shape[1])):
         rho = p(f_tab[x,y])
         v = u(f_tab[x,y],rho)
         for i in range(9):
@@ -26,3 +33,6 @@ def liquid_collision(f_tab, tau):
     for (i,cx,cy) in zip(range(9),cxs,cys):
         f_tab[:,:,i] = f_tab[:,:,i] - 1/tau*(f_tab[:,:,i] - f_eq[:,:,i])
 
+def next_stape(f_tab,tau):
+    diffusion(f_tab)
+    liquid_collision(f_tab,tau)
