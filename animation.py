@@ -24,7 +24,7 @@ def animate_pendulum(liste_tab_vitesse2D,dt):
     ani.save("animation.gif", writer="pillow")
 
 
-    def ecoulement_tourbillon(H=100, L=150, force=0.5):
+def ecoulement_tourbillon(H=100, L=150, force=0.5):
     """Génère un champ de vitesse de type tourbillon centré."""
     
     # Créer les coordonnées centrées
