@@ -1,5 +1,5 @@
 import numpy as np
-from initialisation import *
+from initialisation import cxs,cys,cxys,W
 
 def p(f): 
     return np.sum(f)
@@ -31,8 +31,7 @@ def liquid_collision(f_tab, tau):
             v = u(f_tab[x,y],rho)
             for i in range(9):
                 f_eq[x,y,i] = feq(i,v,rho)
-    for (i,cx,cy) in zip(range(9),cxs,cys):
-        f_tab[:,:,i] = f_tab[:,:,i] - 1/tau*(f_tab[:,:,i] - f_eq[:,:,i])
+    f_tab = f_tab - 1/tau*(f_tab - f_eq)
 
 def next_stape(f_tab,tau):
     diffusion(f_tab)
