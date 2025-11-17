@@ -8,3 +8,4 @@ def u(f,p, c=1):
 def p(f): 
     return np.sum(f)
 
+    
