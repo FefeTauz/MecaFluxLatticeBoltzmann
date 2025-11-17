@@ -14,15 +14,16 @@ def animate(liste_tab_vitesse2D,dt):
 
     def init():
         img.set_data(image1)
-        return img
+        return (img,)
 
     def update(frame):
 
         image_prime=(vitesse_vectorielle_a_couleur(liste_tab_vitesse2D[frame]))
         img.set_data(image_prime)
+        return (img,)
         
     N=len(liste_tab_vitesse2D)
-    ani = FuncAnimation(fig, update, frames=[i for i in range(N)],interval = dt,
+    ani = FuncAnimation(fig, update, frames=[i for i in range(N)],interval = dt*1000,
                         init_func=init, blit=True) #anime l'écoulement
     plt.show()
     ani.save("animation.gif", writer="pillow")
@@ -30,9 +31,9 @@ def animate(liste_tab_vitesse2D,dt):
 
 
 def tourbillon(
-    nb_frames=10, 
-    N=25, 
-    amplitude_initiale=5.0, 
+    nb_frames=10000, 
+    N=100, 
+    amplitude_initiale=50, 
     temps_attenuation=50.0
 ):
     """
@@ -80,5 +81,5 @@ def tourbillon(
         evolution_du_champ.append(champ_3d)
     return evolution_du_champ
 
-tourb=tourbillon()
-animate(tourbillon(),0.1)
+
+animate(tourbillon(),1)
