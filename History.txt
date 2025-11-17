@@ -9,3 +9,5 @@ lundi 9h40-11h30 : création fonction affichage (Félix T, Lucas, Roman)
 lundi 13h45-15h30 : tests sur les fonctions et modification des fonctions u
 
 lundi 14h-16H10 : transformation d'une image png en liste de présence
+
+lundi 14-16h : test des fonctions simulation avec pytest
