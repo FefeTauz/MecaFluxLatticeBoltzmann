@@ -1,4 +1,3 @@
-<<<<<<< simulation.py
 import numpy as np
 from initialisation import *
 
@@ -26,4 +25,4 @@ def liquid_collision(f_tab, tau):
             f_eq[x,y,i] = feq(i,v,rho)
     for (i,cx,cy) in zip(range(9),cxs,cys):
         f_tab[:,:,i] = f_tab[:,:,i] - 1/tau*(f_tab[:,:,i] - f_eq[:,:,i])
->>>>>>> simulation.py
+
