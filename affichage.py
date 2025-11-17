@@ -45,6 +45,7 @@ def vitesse_vectorielle_a_couleur(tableau_vitesses_2d, nom_colormap='jet', mode_
     plt.axis('off')
     plt.show()
 
+#def afficher_vitesse_from_f()
 
 def densite_vectorielle_a_couleur(masse_volumique, nom_colormap='jet', mode_couleur='RVB'):
     
