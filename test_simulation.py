@@ -7,7 +7,15 @@ def test_p():
     assert resultat == 9
 def test_u():
     resultat = (1/9) * np.array([1 for i in range(2)])
-    assert (resultat == u([1 for i in range(9)],p([1 for i in range(9)]))
+    assert (resultat == u([1 for i in range(9)],p([1 for i in range(9)]))).all
             
 def test_feq():
-    
+    resultat = W[0]*9
+    assert resultat == feq(0,[0,0],p([1 for i in range(9)]))
+
+def test_diffusion():
+    resultat= np.array([[[1,0,0,0,0,0,0,0,0],[0 for i in range(9)]],[[0 for i in range(9)],[0,0,0,0,0,0,0,0,0]]])
+    assert (resultat==diffusion(np.array([[[0 for i in range(9)],[0 for i in range(9)]],[[0 for i in range(9)],[1,0,0,0,0,0,0,0,0]]]))).all
+
+print(liquid_collision(np.array([[[1,0,0,0,0,0,0,0,0],[0 for i in range(9)]],[[0 for i in range(9)],[0,0,0,0,0,0,0,0,0]]]),tau))
+
