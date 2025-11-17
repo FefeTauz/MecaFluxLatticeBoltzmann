@@ -16,3 +16,6 @@ def sum(tab):
     for i in range(len(tab)):
         x = x + tab[i]
     return x
+
+def unifier_densite(f_tab,rho):
+    f_tab[:,:] = f_tab[:,:] * rho/p(f_tab[:,:])
