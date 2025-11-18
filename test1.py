@@ -1,40 +1,29 @@
 from simulation import *
 from affichage import *
 from initialisation import *
+from animation import *
+from functools import partial
 
-def test1():
-    f_tab = np.zeros((100,100,9))
-    tab_vitesse = np.zeros((100,100,2))
+def GenerateVitesseTab(f_tab):
+    return np.sqrt(np.sum(f_tab*cxs,2) ** 2 + np.sum(f_tab*cys,2) ** 2)/np.sum(f_tab,2)
 
-    for x in range(100):
-        for y in range(100):
-            if y > 50:
-                f_tab[x,y,2] = 2
+def test1(N,dim):
+    f_tab = np.ones((dim,dim,9)) + 0.1* np.random.randn(dim,dim,9)
+    tab_vitesse = np.zeros((N,dim,dim))
+    for x in range(dim):
+        for y in range(dim):
+            if y > dim/2:
+                f_tab[x,y,1] = 3.3*(abs(x-dim/2) + dim/2)/dim
             else:
-                f_tab[x,y,3] = 0.5
-            f_tab[x,y,0] = 1 + x /1000+y/1000
+                f_tab[x,y,3] = 3.3*(abs(x-dim/2) + dim/2)/dim
 
-    for x in range(100):
-        for y in range(100):
-            tab_vitesse[x,y] = np.array(u(f_tab[x,y],p(f_tab[x,y])))
-    unifier_densite(f_tab,1.225)
+    unifier_densite(f_tab,1.3)
     
-    vitesse_vectorielle_a_couleur(tab_vitesse)
-
-    for i in range(20):
-        next_stape(f_tab,0.06)
-        next_stape(f_tab,0.06)
-        next_stape(f_tab,0.06)
-        next_stape(f_tab,0.06)
-        next_stape(f_tab,0.06)
-        next_stape(f_tab,0.06)
-        for x in range(100):
-            for y in range(100):
-                tab_vitesse[x,y] = np.array(u(f_tab[x,y],p(f_tab[x,y])))
-    
-        vitesse_vectorielle_a_couleur(tab_vitesse)
-
+    # for i in range(N):
+    #     tab_vitesse[i] = np.sqrt(np.sum(f_tab*cxs,2) ** 2 + np.sum(f_tab*cys,2) ** 2)/np.sum(f_tab,2)
+    #     next_stape(f_tab,0.55)
+    AnimateWithFonctions(f_tab,GenerateVitesseTab,partial(next_stape,tau = 0.53),N,0.1)
 
     
         
-test1()
+test1(300,200)

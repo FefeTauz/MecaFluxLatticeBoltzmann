@@ -21,12 +21,13 @@ def vitesse_vectorielle_a_couleur(tableau_vitesses_2d, nom_colormap='jet', mode_
         normalisation = np.full_like(normes, 0.5) 
     else:
         # Échelle linéaire des normes entre 0 et 1 (0 = lent, 1 = rapide)
-        normalisation = (normes - v_min) / (v_max - v_min)
+        normalisation = (normes ) / (v_max)
 
     # Application de la Colormap 
     colormap = cm.get_cmap(nom_colormap)
     couleurs_etalon = colormap(normalisation) 
-    return couleurs_etalon[:, :, :3]
+    #return couleurs_etalon[:, :, :3]
+    return normes
 
 def affichage_vitesse_vectorielle(tableau_vitesses_2d, nom_colormap='jet', mode_couleur='RVB'):
 

@@ -5,11 +5,11 @@ from matplotlib import cm
 from matplotlib.colors import Normalize
 from matplotlib.animation import FuncAnimation
 
-def animate(liste_tab_vitesse2D,dt):
+def AnimateWithTab(tab_norme_vitesse,dt):
     fig, ax = plt.subplots()
 
 
-    image1=vitesse_vectorielle_a_couleur(liste_tab_vitesse2D[0])
+    image1=tab_norme_vitesse[0]
     img =ax.imshow(image1)
 
     def init():
@@ -18,16 +18,35 @@ def animate(liste_tab_vitesse2D,dt):
 
     def update(frame):
 
-        image_prime=(vitesse_vectorielle_a_couleur(liste_tab_vitesse2D[frame]))
+        image_prime= tab_norme_vitesse[frame]
         img.set_data(image_prime)
         return (img,)
         
-    N=len(liste_tab_vitesse2D)
+    N=len(tab_norme_vitesse)
     ani = FuncAnimation(fig, update, frames=[i for i in range(N)],interval = dt*1000,
                         init_func=init, blit=True) #anime l'écoulement
     plt.show()
-    ani.save("animation.gif", writer="pillow")
 
+def AnimateWithFonctions(tab,FuncForPicture,FuncForUpdate,N,dt):
+    fig, ax = plt.subplots()
+
+
+    image1=FuncForPicture(tab)
+    img =ax.imshow(image1)
+
+    def init():
+        img.set_data(image1)
+        return (img,)
+
+    def update(frame):
+        FuncForUpdate(tab)
+        image_prime= FuncForPicture(tab)
+        img.set_data(image_prime)
+        return (img,)
+        
+    ani = FuncAnimation(fig, update, frames=[i for i in range(N)],interval = dt*1000,
+                        init_func=init, blit=True) #anime l'écoulement
+    plt.show()
 
 
 def tourbillon(
@@ -80,6 +99,3 @@ def tourbillon(
         # 7. Ajouter ce tableau 2D (rempli de tuples) à notre liste'''
         evolution_du_champ.append(champ_3d)
     return evolution_du_champ
-
-
-animate(tourbillon(),1)
