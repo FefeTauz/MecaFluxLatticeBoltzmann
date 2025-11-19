@@ -17,7 +17,10 @@ class MecaFluApp:
         self.ostacle_var = tk.DoubleVar(value=self.obstacle)
         self.ftab=np.ones((dim,dim,9)) + 0.01* np.random.randn(dim,dim,9)
         self.ftab_var = tk.DoubleVar(value=self.ftab)
-        
+        self.CANVAS_WIDTH = dim
+        self.CANVAS_HEIGHT = dim
+        self.canvas = tk.Canvas(root, width=self.CANVAS_WIDTH, height=self.CANVAS_HEIGHT, bg="#F4EDED")
+        self.canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         self.root.configure(bg='#D9D9D9')
         self.control_frame = tk.Frame(root, width=150, bg='#D9D9D9', padx=10, pady=10)
         self.control_frame.pack(side=tk.RIGHT, fill=tk.Y)
@@ -26,17 +29,75 @@ class MecaFluApp:
         self.start_button.pack(pady=5, fill=tk.X)
         self.stop_button = tk.Button(self.control_frame, text="Arrêter", command=self.stop_simulation)
         self.stop_button.pack(pady=5, fill=tk.X)
-        self.CANVAS_WIDTH = dim
-        self.CANVAS_HEIGHT = dim
-        self.canvas = tk.Canvas(root, width=self.CANVAS_WIDTH, height=self.CANVAS_HEIGHT, bg="#F4EDED")
-        self.canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+       
+        #dessin
+        self.x_precedent = None
+        self.y_precedent = None
+        self.liste_coordonnees = []
+        
+        self.couleur_trait = "black"
+        self.epaisseur_trait = 3
+        
+        self.canvas.bind('<Button-1>', self.commencer_dessin)
+        self.canvas.bind('<B1-Motion>', self.dessiner)
+        self.canvas.bind('<ButtonRelease-1>', self.arreter_dessin)
+        
+        btn_vider = tk.Button(self.control_frame, text="Vider la Toile", command=self.vider_toile)
+        btn_vider.pack(side=tk.LEFT, padx=10, pady=5)
+    def commencer_dessin(self, event):
+        """ Stocke les coordonnées initiales du clic. """
+        self.x_precedent = event.x
+        self.y_precedent = event.y
+        self.liste_coordonnees.append((event.x, event.y))
+
+
+    def dessiner(self, event):
+        """ Dessine une ligne entre la position précédente et la position actuelle, et enregistre la coordonnée. """
+        
+        if self.x_precedent and self.y_precedent:
+            # Crée la ligne
+            self.canvas.create_line(
+                self.x_precedent, self.y_precedent, 
+                event.x, event.y,
+                fill=self.couleur_trait,
+                width=self.epaisseur_trait,
+                capstyle=tk.ROUND,
+                smooth=tk.TRUE
+            )
+            self.liste_coordonnees.append((event.x, event.y))
+            
+            # Met à jour les coordonnées précédentes pour le prochain segment
+            self.x_precedent = event.x
+            self.y_precedent = event.y
+
+    def arreter_dessin(self, event):
+        self.x_precedent = None
+        self.y_precedent = None
+
+
+    def vider_toile(self):
+        self.canvas.delete("all")
+        self.liste_coordonnees = []
+    
+    def colorier_pixel(canvas,x,y,couleur):
+        canvas.create_rectangle(x,y,x+1,y+1,fill=couleur,remplissage=couleur)
+    def vitesse_en_couleur(vitesse):
+        
+        
+        
+    def update_simulation(self, ftab, obstacle):
+        next_stape(ftab)
+        self.ftab=ftab
+        
         
     def start_simulation(self):
-        """Démarre la simulation avec les valeurs actuelles des curseurs."""
         if self.running:
             return
             
         self.running = True
+        for x,y in self.liste_coordonnees:
+            self.obstacle[x][y]=True
+        unifier_densite(self.ftab,1.3) 
         self.animate()
         
     def stop_simulation(self):
