@@ -8,8 +8,10 @@ lundi 9h40-11h30 : création fonction affichage (Félix T, Lucas, Roman)
 
 lundi 13h45-15h30 : tests sur les fonctions et modification des fonctions u
 
+lundi 14h-16h30 : création fonction animation
+
 lundi 14h-16H10 : transformation d'une image png en liste de présence
 
-lundi 14-16h : test des fonctions simulation avec pytest
+lundi 14-16h : test des fonctions simulation avec pytest 
 
 mardi 22h00 - 00h27 : Debugage de la partie simulation, optimisation de la vitesse de simulation pour rendre l'animation generable en temps correct, amelioration de la fonction d'animation, autres correctifs divers 

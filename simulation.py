@@ -1,6 +1,9 @@
 import numpy as np
 from initialisation import cxs,cys,cxys,W,i_oppose
 
+def p(f): 
+    return np.sum(f)
+
 def CalculerTableauDensite(f_tab): 
     return np.sum(f_tab,2)
 

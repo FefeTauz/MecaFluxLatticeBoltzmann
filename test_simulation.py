@@ -17,5 +17,20 @@ def test_diffusion():
     resultat= np.array([[[1,0,0,0,0,0,0,0,0],[0 for i in range(9)]],[[0 for i in range(9)],[0,0,0,0,0,0,0,0,0]]])
     assert (resultat==diffusion(np.array([[[0 for i in range(9)],[0 for i in range(9)]],[[0 for i in range(9)],[1,0,0,0,0,0,0,0,0]]]))).all
 
-print(liquid_collision(np.array([[[1,0,0,0,0,0,0,0,0],[0 for i in range(9)]],[[0 for i in range(9)],[0,0,0,0,0,0,0,0,0]]]),tau))
 
+def test_calculertableaudensite():
+    resultat= CalculerTableauDensite(np.array([[[1 for i in range(9)],[1 for i in range(9)]],[[1 for i in range(9)],[1 for i in range(9)]]]))
+    assert (resultat==[[1,9],[9,0]]).all
+    
+def test_sum():
+    resultat=9
+    assert resultat==sum([1 for i in range(9)])
+
+def test_calculertableauvitesse():
+    resultat=CalculerTableauVitesse(np.array([[[0 for i in range(9)],[0 for i in range(9)]],[[0 for i in range(9)],[0 for i in range(9)]]]),9)
+    assert (resultat==np.array([[[0 for i in range(2)],[0 for i in range(2)]],[[0 for i in range(2)],[0 for i in range(2)]]])).all
+
+
+def test_calculercompdequilibre():
+    resultat= CalculerComposanteiTableauEquilibre(1,np.array([[[1,0,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0,0]],[[1,0,0,0,0,0,0,0,0],[1,0,0,0,0,0,0,0,0]]]))
+    assert (resultat==0).all
