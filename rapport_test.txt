@@ -36,3 +36,55 @@ collecting ... collected 4 items / 3 deselected / 1 selected
 test_simulation.py::test_diffusion PASSED                                [100%]
 
 ======================= 1 passed, 3 deselected in 0.05s =======================
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.0.1, pluggy-1.6.0 -- D:\Centrale\coding weeks\fluidsimgr17\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Centrale\coding weeks\fluidsimgr17
+collecting ... collected 6 items / 5 deselected / 1 selected
+
+test_simulation.py::test_calculertableaudensite PASSED                   [100%]
+
+======================= 1 passed, 5 deselected in 0.13s =======================
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.0.1, pluggy-1.6.0 -- D:\Centrale\coding weeks\fluidsimgr17\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Centrale\coding weeks\fluidsimgr17
+collecting ... collected 6 items / 5 deselected / 1 selected
+
+test_simulation.py::test_sum PASSED                                      [100%]
+
+======================= 1 passed, 5 deselected in 0.08s =======================
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.0.1, pluggy-1.6.0 -- D:\Centrale\coding weeks\fluidsimgr17\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Centrale\coding weeks\fluidsimgr17
+collecting ... collected 7 items / 6 deselected / 1 selected
+
+test_simulation.py::test_calculertableauvitesse PASSED                   [100%]
+
+======================= 1 passed, 6 deselected in 0.08s =======================
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.0.1, pluggy-1.6.0 -- D:\Centrale\coding weeks\fluidsimgr17\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Centrale\coding weeks\fluidsimgr17
+collecting ... collected 8 items / 7 deselected / 1 selected
+
+test_simulation.py::test_calculercompdequilibre PASSED                   [100%]
+
+======================= 1 passed, 7 deselected in 0.08s =======================
+============================= test session starts =============================
+platform win32 -- Python 3.13.7, pytest-9.0.1, pluggy-1.6.0 -- D:\Centrale\coding weeks\fluidsimgr17\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\Centrale\coding weeks\fluidsimgr17
+collecting ... collected 8 items
+
+test_simulation.py::test_p PASSED                                        [ 12%]
+test_simulation.py::test_u PASSED                                        [ 25%]
+test_simulation.py::test_feq PASSED                                      [ 37%]
+test_simulation.py::test_diffusion PASSED                                [ 50%]
+test_simulation.py::test_calculertableaudensite PASSED                   [ 62%]
+test_simulation.py::test_sum PASSED                                      [ 75%]
+test_simulation.py::test_calculertableauvitesse PASSED                   [ 87%]
+test_simulation.py::test_calculercompdequilibre PASSED                   [100%]
+
+============================== 8 passed in 0.09s ==============================
