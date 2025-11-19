@@ -31,29 +31,33 @@ def LimitCondition(f_tab, y):
     f_tab[:, y, 8] = f_tab[:, y, 6] + (1/6) * rho * U0
 
 def UpdateFonction(f_tab,obstacle,dim):
-    next_stape(f_tab,obstacle,0.53)
+    next_stape(f_tab,obstacle,0.56)
     LimitCondition(f_tab,0)
     LimitCondition(f_tab,dim-1)
+    
+    
 
 def sqrdistance(x1,y1,x2,y2):
     return (x1-x2)**2 + (y1 - y2)**2
 
 def test(N,dim):
-    rayon = 10
+    rayon = 20
     obstacle = np.zeros((dim,dim), dtype = bool)
-    for x in range(dim):
-        for y in range(dim):
-            if sqrdistance(x,y,dim/2,dim/2) < rayon*rayon:
-                obstacle[x,y] = True
+    #for x in range(dim):
+    #    for y in range(dim):
+    #        if sqrdistance(x,y,dim/2,dim/2) < rayon*rayon:
+    #            obstacle[x,y] = True
     
+    obstacle[80:120,80:120] = True
     obstacle[0,:] = True
     obstacle[dim-1,:] = True
 
-    f_tab = np.ones((dim,dim,9)) + 0.01* np.random.randn(dim,dim,9)
-    f_tab[:,:,5] = 2
+    f_tab = 0.01* np.random.randn(dim,dim,9)
+    f_tab[:,:,0] = 2
     unifier_densite(f_tab,1.3) 
-
-    AnimateWithFonctions(f_tab,partial(GenerateVitesseTab,obstacle = obstacle),partial(UpdateFonction,obstacle = obstacle,dim = dim),N,0.05)
+    for i in range(500):
+        UpdateFonction(f_tab,obstacle,dim)
+    AnimateWithFonctions(f_tab,partial(GenerateVitesseTab,obstacle = obstacle),partial(UpdateFonction,obstacle = obstacle,dim = dim),N,0.01)
 
     
-test(300,100)
+test(300,200)
