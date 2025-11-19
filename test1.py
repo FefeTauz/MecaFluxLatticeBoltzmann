@@ -29,4 +29,4 @@ def test1(N,dim):
 
     
         
-test1(300,200)
+test1(300,100)

@@ -9,7 +9,9 @@ cxys = np.array([[0,0],[1,0],[0,1],[-1,0],[0,-1],[1,1],[-1,1],[-1,-1],[1,1]])
 
 i_oppose = np.array([0, 3, 4, 1, 2, 7, 8, 5, 6])
 
-tau = 0.6
+tau = 0.53
+
+
 
 def sum(tab):
     x = 0
@@ -20,3 +22,4 @@ def sum(tab):
 def unifier_densite(f_tab,rho):
     for i in range(9):
         f_tab[:,:,i] = f_tab[:,:,i] * rho / np.sum(f_tab,2)
+

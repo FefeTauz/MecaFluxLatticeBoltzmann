@@ -47,7 +47,7 @@ def AnimateWithFonctions(tab,FuncForPicture,FuncForUpdate,N,dt):
         image_prime= FuncForPicture(tab)
         image_prime=vitesse_vectorielle_a_couleur(image_prime,v_min,v_max)
         img.set_data(image_prime)
-        print(tab[100,100,4])
+        #print(tab[35,50,4])
         return (img,)
         
     ani = FuncAnimation(fig, update, frames=[i for i in range(N)],interval = dt*1000,
