@@ -46,3 +46,4 @@ def liquid_collision(f_tab, tau, obstacle):
 def next_stape(f_tab,obstacle,tau):
     diffusion(f_tab,obstacle)
     liquid_collision(f_tab,tau,obstacle)
+    np.clip([f_tab,0,100])
