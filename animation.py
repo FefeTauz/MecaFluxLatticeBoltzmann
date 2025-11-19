@@ -5,11 +5,12 @@ from matplotlib import cm
 from matplotlib.colors import Normalize
 from matplotlib.animation import FuncAnimation
 
-def AnimateWithTab(tab_norme_vitesse,dt):
+def AnimateWithTab(liste_tab_vitesse2D,dt):
     fig, ax = plt.subplots()
+    v_min,v_max= Vitesseetalon(liste_tab_vitesse2D[0],0.2)
 
 
-    image1=tab_norme_vitesse[0]
+    image1=vitesse_vectorielle_a_couleur(liste_tab_vitesse2D[0],v_min,v_max)
     img =ax.imshow(image1)
 
     def init():
@@ -18,20 +19,21 @@ def AnimateWithTab(tab_norme_vitesse,dt):
 
     def update(frame):
 
-        image_prime= tab_norme_vitesse[frame]
+        image_prime= vitesse_vectorielle_a_couleur(liste_tab_vitesse2D[frame],v_min,v_max)
         img.set_data(image_prime)
         return (img,)
         
-    N=len(tab_norme_vitesse)
+    N=len(liste_tab_vitesse2D)
     ani = FuncAnimation(fig, update, frames=[i for i in range(N)],interval = dt*1000,
                         init_func=init, blit=True) #anime l'écoulement
     plt.show()
 
 def AnimateWithFonctions(tab,FuncForPicture,FuncForUpdate,N,dt):
     fig, ax = plt.subplots()
-
-
+    
     image1=FuncForPicture(tab)
+    v_min,v_max= np.min(image1)*0.8,np.max(image1)*1.2
+    image1=vitesse_vectorielle_a_couleur(image1,v_min,v_max)
     img =ax.imshow(image1)
 
     def init():
@@ -41,6 +43,7 @@ def AnimateWithFonctions(tab,FuncForPicture,FuncForUpdate,N,dt):
     def update(frame):
         FuncForUpdate(tab)
         image_prime= FuncForPicture(tab)
+        image_prime=vitesse_vectorielle_a_couleur(image_prime,v_min,v_max)
         img.set_data(image_prime)
         return (img,)
         
@@ -53,7 +56,7 @@ def tourbillon(
     nb_frames=10000, 
     N=100, 
     amplitude_initiale=50, 
-    temps_attenuation=50.0
+    temps_attenuation=1000
 ):
     """
     Génère l'évolution d'un tourbillon avec une structure de données spécifique.
@@ -99,3 +102,4 @@ def tourbillon(
         # 7. Ajouter ce tableau 2D (rempli de tuples) à notre liste'''
         evolution_du_champ.append(champ_3d)
     return evolution_du_champ
+

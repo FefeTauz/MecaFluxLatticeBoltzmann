@@ -3,31 +3,29 @@ import matplotlib.pyplot as plt
 from matplotlib import cm
 from matplotlib.colors import Normalize
 
-def vitesse_vectorielle_a_couleur(tableau_vitesses_2d, nom_colormap='jet', mode_couleur='RVB'):
+def vitesse_vectorielle_a_couleur(tableau_vitesses_2d,v_min,v_max, nom_colormap='jet', mode_couleur='RVB'):
     
-    Vx = tableau_vitesses_2d[:, :, 0] # tableau_vitesses_3d[:, :, 0] est la composante Vx
+    '''Vx = tableau_vitesses_2d[:, :, 0] # tableau_vitesses_3d[:, :, 0] est la composante Vx
     Vy = tableau_vitesses_2d[:, :, 1] # tableau_vitesses_3d[:, :, 1] est la composante Vy
 
     # Calculer la norme de la vitesse
     V_carre = Vx**2 + Vy**2
-    normes = np.sqrt(V_carre)
+    normes = np.sqrt(V_carre)'''
+    normes=tableau_vitesses_2d
     
-    # Normalisation des normes
-    v_min = np.min(normes)
-    v_max = np.max(normes)
-    
+   
     if v_max == v_min:
         print("Avertissement : Toutes les vitesses sont identiques. Couleurs uniformes.")
         normalisation = np.full_like(normes, 0.5) 
     else:
         # Échelle linéaire des normes entre 0 et 1 (0 = lent, 1 = rapide)
-        normalisation = (normes ) / (v_max)
+        normalisation = (normes-v_min) / (v_max-v_min)
 
     # Application de la Colormap 
     colormap = cm.get_cmap(nom_colormap)
     couleurs_etalon = colormap(normalisation) 
-    #return couleurs_etalon[:, :, :3]
-    return normes
+    return couleurs_etalon[:, :, :3]
+    
 
 def affichage_vitesse_vectorielle(tableau_vitesses_2d, nom_colormap='jet', mode_couleur='RVB'):
 
@@ -88,3 +86,17 @@ tableau_masse_volumique = [
     [995.357, 994.899, 994.424, 993.932, 993.424, 992.9, 992.361, 991.808, 991.241, 990.661, 990.068, 989.462, 988.843, 988.211, 987.567, 986.912, 986.245, 985.566, 984.875, 984.173],
     [994.899, 994.424, 993.932, 993.424, 992.9, 992.361, 991.808, 991.241, 990.661, 990.068, 989.462, 988.843, 988.211, 987.567, 986.912, 986.245, 985.566, 984.875, 984.173, 983.459]
 ]
+
+def Vitesseetalon(tableau_vitesse_2d,p,nom_colormap='jet', mode_couleur='RVB'):
+    Vx = tableau_vitesse_2d[:, :, 0] # tableau_vitesses_3d[:, :, 0] est la composante Vx
+    Vy = tableau_vitesse_2d[:, :, 1] # tableau_vitesses_3d[:, :, 1] est la composante Vy
+
+    # Calculer la norme de la vitesse
+    V_carre = Vx**2 + Vy**2
+    normes = np.sqrt(V_carre)
+    
+    # Normalisation des normes
+    v_min = np.min(normes)*(1-p)
+    v_max = np.max(normes)*(1+p)
+
+    return v_min,v_max
