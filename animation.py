@@ -32,7 +32,7 @@ def AnimateWithFonctions(tab,FuncForPicture,FuncForUpdate,N,dt):
 
 
     image1=FuncForPicture(tab)
-    img =ax.imshow(image1)
+    img =ax.imshow(image1,cmap = 'magma')
 
     def init():
         img.set_data(image1)
