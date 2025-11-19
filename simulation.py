@@ -1,14 +1,30 @@
 import numpy as np
 from initialisation import cxs,cys,cxys,W
 
+def p(f): 
+    return np.sum(f)
+
 def CalculerTableauDensite(f_tab): 
     return np.sum(f_tab,2)
+
+def u(f,p, c=1):
+    vx = 0
+    vy = 0
+    for i in range(9):
+        vx = vx + c*f[i]*cxs[i]
+        vy = vy + c*f[i]*cys[i]
+    vx = vx/p
+    vy = vy/p
+    return np.array([vx,vy])
 
 def CalculerTableauVitesse(f_tab,rho_tab, c=1):
     vx = np.sum(f_tab*cxs,2)/rho_tab
     vy = np.sum(f_tab*cys,2)/rho_tab
     return np.stack((vx,vy),2)
-    
+
+def feq(i,u,p, c=1):
+    return W[i]*p*(1+3*np.dot(u,cxys[i])/c +(9/2)*(np.dot(u,cxys[i])**2)-(3/2)*np.dot(u,u)/(c**2))
+
 def CalculerComposanteiTableauEquilibre(i,f_tab, c=1):
     
     rho_tab = CalculerTableauDensite(f_tab)

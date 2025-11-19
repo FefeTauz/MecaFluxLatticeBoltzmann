@@ -1,5 +1,4 @@
 import numpy as np
-from simulation import *
 
 W=[4/9, 1/9, 1/9, 1/9, 1/9, 1/36, 1/36, 1/36, 1/36]
 
