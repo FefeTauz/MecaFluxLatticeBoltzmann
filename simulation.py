@@ -1,10 +1,12 @@
 import numpy as np
 from initialisation import cxs,cys,cxys,W,i_oppose
 
-def p(f): 
+def p(f):
+    #Calcul de la densité en faisant la somme de la fonction de répartition
     return np.sum(f)
 
-def CalculerTableauDensite(f_tab): 
+def CalculerTableauDensite(f_tab):
+    #Retourne la somme de la 3eme dimension d'un tableau à 3D 
     return np.sum(f_tab,2)
 
 def CalculerTableauVitesse(f_tab,rho_tab,obstacle, c=1):

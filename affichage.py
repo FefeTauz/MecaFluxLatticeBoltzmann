@@ -4,7 +4,7 @@ from matplotlib import cm
 from matplotlib.colors import Normalize
 
 def norme(tab):
-    #Renvoie un tableau contenant les normes associés au tableau de vitesse 2D
+    #Renvoie un tableau contenant les normes associés au tableau de vitesse 2D [Vx,Vy] à chaque case du tableau
     Vx = tab[:, :, 0] # tab[:, :, 0] est la composante Vx
     Vy = tab[:, :, 1] # tab[:, :, 1] est la composante Vy
 
@@ -14,10 +14,12 @@ def norme(tab):
     return normes
 
 def vitesse_vectorielle_a_couleur(tab_norme,v_min,v_max, nom_colormap='jet', mode_couleur='RVB'):
+    #Récupère un tableau contenant les normes de vitesse et renvoie un tableau avec des valeurs entre 0 et 1 correspondant à un étalonnage par rapport aux valeurs de v_min et v_max
     
     if v_max == v_min:
+        #Vérification de la non uniformité des vitesses
         print("Avertissement : Toutes les vitesses sont identiques. Couleurs uniformes.")
-        normalisation = np.full_like(normes, 0.5) 
+        normalisation = np.full_like(tab_norme, 0.5) 
     else:
         # Échelle linéaire des normes entre 0 et 1 (0 = lent, 1 = rapide)
         normalisation = (tab_norme-v_min) / (v_max-v_min)
@@ -65,8 +67,10 @@ def affichage_densite_vectorielle(masse_volumique, nom_colormap='jet', mode_coul
     plt.axis('off')
     plt.show()
 
-def Vitesseetalon(normes,p,nom_colormap='jet', mode_couleur='RVB'):
+def Vitesseetalon(normes,p):
     
+    #Cette fonction renvoie les vitesses minimales et maximales d'un tableau de normes de vitesses à un facteur 1-p/1+p près pour effectuer un étalonnage
+
     v_min = np.min(normes)*(1-p)
     v_max = np.max(normes)*(1+p)
 
@@ -74,6 +78,7 @@ def Vitesseetalon(normes,p,nom_colormap='jet', mode_couleur='RVB'):
 
 
 
+#Valeur test pour les valeurs de masse volumique
 tableau_masse_volumique = [
     [999.992, 999.953, 999.883, 999.783, 999.655, 999.499, 999.316, 999.109, 998.876, 998.62, 998.341, 998.039, 997.716, 997.372, 997.007, 996.623, 996.219, 995.797, 995.357, 994.899],
     [999.953, 999.883, 999.783, 999.655, 999.499, 999.316, 999.109, 998.876, 998.62, 998.341, 998.039, 997.716, 997.372, 997.007, 996.623, 996.219, 995.797, 995.357, 994.899, 994.424],
