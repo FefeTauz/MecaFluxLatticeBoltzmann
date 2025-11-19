@@ -7,10 +7,12 @@ from matplotlib.animation import FuncAnimation
 
 def AnimateWithTab(liste_tab_vitesse2D,dt):
     fig, ax = plt.subplots()
-    v_min,v_max= Vitesseetalon(liste_tab_vitesse2D[0],0.2)
+    normes=norme(liste_tab_vitesse2D[0])
+    
+    v_min,v_max= Vitesseetalon(normes,0.2)
 
 
-    image1=vitesse_vectorielle_a_couleur(liste_tab_vitesse2D[0],v_min,v_max)
+    image1=vitesse_vectorielle_a_couleur(normes,v_min,v_max)
     img =ax.imshow(image1)
 
     def init():
@@ -18,8 +20,8 @@ def AnimateWithTab(liste_tab_vitesse2D,dt):
         return (img,)
 
     def update(frame):
-
-        image_prime= vitesse_vectorielle_a_couleur(liste_tab_vitesse2D[frame],v_min,v_max)
+        normes=norme(liste_tab_vitesse2D[frame])
+        image_prime= vitesse_vectorielle_a_couleur(normes,v_min,v_max)
         img.set_data(image_prime)
         return (img,)
         
@@ -102,4 +104,6 @@ def tourbillon(
         # 7. Ajouter ce tableau 2D (rempli de tuples) à notre liste'''
         evolution_du_champ.append(champ_3d)
     return evolution_du_champ
+
+
 
