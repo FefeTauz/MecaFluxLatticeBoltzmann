@@ -6,7 +6,7 @@ from initialisation import *
 from animation import *
 from functools import partial
 
-dim=500
+dim=100
 class MecaFluApp:
     def __init__(self, root):
         self.root = root
@@ -15,6 +15,7 @@ class MecaFluApp:
         self.DT = 0.02
         self.vitesse = np.zeros((300,dim,dim))
         self.tau=1
+        self.id_line=[]
         self.vitesse_var = tk.DoubleVar(value=self.vitesse)
         self.obstacle = np.zeros((dim,dim), dtype = bool)
         self.ostacle_var = tk.DoubleVar(value=self.obstacle)
@@ -59,16 +60,15 @@ class MecaFluApp:
         
         if self.x_precedent and self.y_precedent:
             # Crée la ligne
-            self.canvas.create_line(
+            self.id_line.append(self.canvas.create_line(
                 self.x_precedent, self.y_precedent, 
                 event.x, event.y,
                 fill=self.couleur_trait,
                 width=self.epaisseur_trait,
                 capstyle=tk.ROUND,
                 smooth=tk.TRUE
-            )
+            ))
             self.liste_coordonnees.append((event.x, event.y))
-            
             # Met à jour les coordonnées précédentes pour le prochain segment
             self.x_precedent = event.x
             self.y_precedent = event.y
@@ -83,18 +83,25 @@ class MecaFluApp:
         self.liste_coordonnees = []
     
     def colorier_pixel(self,x,y,couleur):
-        self.canvas.create_rectangle(x,y,x+1,y+1,fill=couleur,remplissage=couleur)
-    def vitesse_en_couleur(self,vitesse):
+        self.canvas.create_rectangle(x,y,x+1,y+1,fill=couleur,outline=couleur)
+    def vitesse_en_couleur(self):
         for i in range(dim):
             for j in range(dim):
                 if not self.obstacle[i][j]:
-                    self.colorier_pixel(i,j,"red")
+                    R=int(255*self.vitesse[i][j])
+                    B=int(255*(1-self.vitesse[i][j]))
+                    G=0
+                    self.colorier_pixel(i,j,f"#{R:02x}{G:02x}{B:02x}")
+
         
         
 
     def update_simulation(self):
         next_stape(self.ftab,self.obstacle,self.tau)
-        self.vitesse_en_couleur(CalculerTableauVitesse(self.ftab,CalculerTableauDensite(self.ftab),self.obstacle))
+        self.vitesse=vitesse_vectorielle_tkinter(norme(CalculerTableauVitesse(self.ftab,CalculerTableauDensite(self.ftab),self.obstacle)))
+        self.vitesse_en_couleur()
+        for i in range(len(self.id_line)):
+            self.canvas.tag_raise(self.id_line[i])
         
         
     def start_simulation(self):
