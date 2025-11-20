@@ -1,10 +1,28 @@
 from affichage import * 
+from initialisation import *
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib import cm
 from matplotlib.colors import Normalize
 from matplotlib.animation import FuncAnimation
 
+#Genere un tableau de norme de vitesses
+def GenerateVitesseTab(f_tab,obstacle):
+    vitesse = np.sqrt(np.sum(f_tab*cxs,2) ** 2 + np.sum(f_tab*cys,2) ** 2)/np.sum(f_tab,2)
+    vitesse[obstacle] = 0
+    return vitesse
+
+#Genere un tableau qui représente la rotation du fluide
+def GenerateCurlTab(f_tab,obstacle):
+    ux = np.sum(f_tab*cxs,2)
+    uy = np.sum(f_tab*cys,2)
+    dfydx = ux[2:,1:-1] - ux[0:-2,1:-1]
+    dfxdy = uy[1:-1,2:] - uy[1:-1,0:-2]
+    curl = dfydx - dfxdy
+    curl[obstacle[1:-1,1:-1]] = 0
+    return curl
+
+#anime avec un tableau de tableaux
 def AnimateWithTab(liste_tab_vitesse2D,dt):
 
     #Récupère une liste de tableau contenant des tuples (Vx,Vy) et affiche une animation correspondant à l'enchainement des images associées à chaque tableau à l'aide de notre méthode d'étalonnage pour avoir de bonne couleurs
@@ -34,6 +52,8 @@ def AnimateWithTab(liste_tab_vitesse2D,dt):
     ani = FuncAnimation(fig, update, frames=[i for i in range(N)],interval = dt*1000,init_func=init, blit=True) #anime l'écoulement
     plt.show()
 
+#anime avec la foction de repartition, la fonction qui donne le tableau de valeurs a afficher,
+#et la fonction qui actualise les valeurs a chaque etape
 def AnimateWithFonctions(tab,FuncForPicture,FuncForUpdate,N,dt):
     #Animation similaire à la question précédente mais prenant en argument cette fois ci deux fonctions permettant d'initialiser un tableau et de le mettre à jour le tableau pour l'animation
     fig, ax = plt.subplots()
