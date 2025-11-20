@@ -43,19 +43,18 @@ def sqrdistance(x1,y1,x2,y2):
 def test(N,dim):
     rayon = 20
     obstacle = np.zeros((dim,dim), dtype = bool)
-    #for x in range(dim):
-    #    for y in range(dim):
-    #        if sqrdistance(x,y,dim/2,dim/2) < rayon*rayon:
-    #            obstacle[x,y] = True
-    
-    obstacle[80:120,80:120] = True
+    for x in range(dim):
+       for y in range(dim):
+           if sqrdistance(x,y,3*dim/4,dim/2) < rayon*rayon or sqrdistance(x,y,dim/4,dim/2) < rayon*rayon:
+               obstacle[x,y] = True
+
     obstacle[0,:] = True
     obstacle[dim-1,:] = True
 
     f_tab = 0.01* np.random.randn(dim,dim,9)
     f_tab[:,:,0] = 2
-    unifier_densite(f_tab,1.3) 
-    for i in range(500):
+    unify_density(f_tab,1.3) 
+    for i in range(100):
         UpdateFonction(f_tab,obstacle,dim)
     AnimateWithFonctions(f_tab,partial(GenerateVitesseTab,obstacle = obstacle),partial(UpdateFonction,obstacle = obstacle,dim = dim),N,0.01)
 
