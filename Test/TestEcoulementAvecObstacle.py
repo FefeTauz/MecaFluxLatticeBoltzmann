@@ -9,7 +9,7 @@ from functools import partial
 def UpdateFonction(f_tab,obstacle,dim,values):
     next_stape(f_tab,obstacle,0.56)
     SetLimitConditionPoiseuille(f_tab,0,dim,values["L"])
-    SetLimitConditionPoiseuille(f_tab,dim-1,dim,values["L"])
+    SetLimitConditionPoiseuille(f_tab,dim*2-1,dim,values["L"])
     
 
 def sqrdistance(x1,y1,x2,y2):
@@ -17,10 +17,10 @@ def sqrdistance(x1,y1,x2,y2):
 
 def test(N, dim, Re):
     rayon = 20
-    obstacle = np.zeros((dim,dim), dtype = bool)
+    obstacle = np.zeros((dim,dim*2), dtype = bool)
     for x in range(dim):
        for y in range(dim):
-           if sqrdistance(x,y,dim/4,dim/2) < rayon*rayon:
+           if sqrdistance(x,y,dim/3,dim/2) < rayon*rayon:
                obstacle[y,x] = True
 
     obstacle[0,:] = True
@@ -34,8 +34,8 @@ def test(N, dim, Re):
     print("tau =",values["tau"])
     print("L =",values["L"])
 
-    f_tab = np.zeros((dim,dim,9))
-    f_tab = f_tab +  0.001* np.random.randn(dim,dim,9)
+    f_tab = np.zeros((dim,dim*2,9))
+    f_tab = f_tab +  0.001* np.random.randn(dim,dim*2,9)
     f_tab[:,:,0] = 2
     unify_density(f_tab,1.3)
 
@@ -46,4 +46,4 @@ def test(N, dim, Re):
     AnimateWithFonctions(f_tab,partial(GenerateCurlTab,obstacle = obstacle),partial(UpdateFonction,obstacle = obstacle,dim = dim,values = values),N,0.01)
 
     
-test(300,200,60)
+test(300,200,260)
