@@ -4,6 +4,20 @@ from initialisation import cxs,cys,cxys,W,i_oppose
 def p(f): 
     return np.sum(f)
 
+def u(f,p, c=1):
+    vx = 0
+    vy = 0
+    for i in range(9):
+        vx = vx + c*f[i]*cxs[i]
+        vy = vy + c*f[i]*cys[i]
+    vx = vx/p
+    vy = vy/p
+    return np.array([vx,vy])
+
+def feq(i,u,p, c=1):
+    return W[i]*p*(1+3*np.dot(u,cxys[i])/c +(9/2)*(np.dot(u,cxys[i])**2)-(3/2)*np.dot(u,u)/(c**2))
+
+
 def CalculerTableauDensite(f_tab): 
     return np.sum(f_tab,2)
 
