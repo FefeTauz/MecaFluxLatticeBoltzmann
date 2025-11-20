@@ -31,7 +31,7 @@ def unify_density(f_tab,rho):
     for i in range(9):
         f_tab[:,:,i] = f_tab[:,:,i] * rho / np.sum(f_tab,2)
 
-U0 = 0.01
+U0 = 0.1
 
 #permet d'imposer une vitesse fixe sur une tranche
 def SetLimitConditionUniform(f_tab, x, dim, h):

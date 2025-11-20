@@ -1,10 +1,28 @@
 from affichage import * 
+from initialisation import *
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib import cm
 from matplotlib.colors import Normalize
 from matplotlib.animation import FuncAnimation
 
+#Genere un tableau de norme de vitesses
+def GenerateVitesseTab(f_tab,obstacle):
+    vitesse = np.sqrt(np.sum(f_tab*cxs,2) ** 2 + np.sum(f_tab*cys,2) ** 2)/np.sum(f_tab,2)
+    vitesse[obstacle] = 0
+    return vitesse
+
+#Genere un tableau qui représente la rotation du fluide
+def GenerateCurlTab(f_tab,obstacle):
+    ux = np.sum(f_tab*cxs,2)
+    uy = np.sum(f_tab*cys,2)
+    dfydx = ux[2:,1:-1] - ux[0:-2,1:-1]
+    dfxdy = uy[1:-1,2:] - uy[1:-1,0:-2]
+    curl = dfydx - dfxdy
+    curl[obstacle[1:-1,1:-1]] = 0
+    return curl
+
+#anime avec un tableau de tableaux
 def AnimateWithTab(liste_tab_vitesse2D,dt):
     fig, ax = plt.subplots()
     normes=norme(liste_tab_vitesse2D[0])
@@ -30,6 +48,8 @@ def AnimateWithTab(liste_tab_vitesse2D,dt):
                         init_func=init, blit=True) #anime l'écoulement
     plt.show()
 
+#anime avec la foction de repartition, la fonction qui donne le tableau de valeurs a afficher,
+#et la fonction qui actualise les valeurs a chaque etape
 def AnimateWithFonctions(tab,FuncForPicture,FuncForUpdate,N,dt):
     fig, ax = plt.subplots()
     
