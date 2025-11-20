@@ -5,8 +5,12 @@ from affichage import *
 from initialisation import *
 from animation import *
 from functools import partial
-from TestEcoulementAvecObstacle import UpdateFonction
-from TestEcoulementAvecObstacle import GenerateVitesseTab
+
+def UpdateFonction(f_tab,obstacle,dim,values):
+    next_stape(f_tab,obstacle,0.56)
+    SetLimitConditionPoiseuille(f_tab,0,dim,values["L"])
+    SetLimitConditionPoiseuille(f_tab,dim*2-1,dim,values["L"])
+
 dim=200
 class MecaFluApp:
     def __init__(self, root):
