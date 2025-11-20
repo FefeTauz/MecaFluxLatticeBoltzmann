@@ -14,14 +14,14 @@ def GenerateVitesseLine(f_tab,obstacle,x):
 
 def UpdateFonction(f_tab,obstacle,dim,values):
     next_stape(f_tab,obstacle,values["tau"])
-    SetLimitConditionPoiseuille(f_tab,0,int(dim/2),values["L"]/2)
-    SetLimitConditionPoiseuille(f_tab,dim-1,int(dim/2),values["L"]/2)
+    ConditionLimitePoiseuille(f_tab,0,int(dim/2),values["L"]/2)
+    ConditionLimitePoiseuille(f_tab,dim-1,int(dim/2),values["L"]/2)
     
 def sqrdistance(x1,y1,x2,y2):
     return (x1-x2)**2 + (y1 - y2)**2
 
 def test(N,dim):
-    values = InitialiserValues(dim*2,0.05,1)
+    values = InitialiserValeurs(dim*2,0.05,1)
 
     obstacle = np.zeros((dim,dim*2), dtype = bool)
     obstacle[0,:] = True
@@ -29,11 +29,11 @@ def test(N,dim):
 
     f_tab = 0.01* np.random.randn(dim,dim*2,9)
     f_tab[:,:,0] = 2
-    unify_density(f_tab,1.3) 
+    unifier_densite(f_tab,1.3) 
     for i in range(dim*2):
-        SetLimitConditionPoiseuille(f_tab,i,dim,values["L"]/2)
+        ConditionLimitePoiseuille(f_tab,i,dim,values["L"]/2)
 
-    values = InitialiserValues(dim*2,0.2,1)
+    values = InitialiserValeurs(dim*2,0.2,1)
 
     
     fig, ax = plt.subplots()
