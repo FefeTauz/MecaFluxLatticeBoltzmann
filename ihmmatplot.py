@@ -7,7 +7,7 @@ from animation import *
 from functools import partial
 from TestEcoulementAvecObstacle import UpdateFonction
 from TestEcoulementAvecObstacle import GenerateVitesseTab
-dim=500
+dim=200
 class MecaFluApp:
     def __init__(self, root):
         self.root = root
@@ -18,10 +18,11 @@ class MecaFluApp:
         self.vitesse = np.zeros((300,dim,dim))
         self.tau=1
         self.id_line=[]
+        self.values={}
         self.vitesse_var = tk.DoubleVar(value=self.vitesse)
         self.obstacle = np.zeros((dim,dim), dtype = bool)
         self.ostacle_var = tk.DoubleVar(value=self.obstacle)
-        self.ftab=np.ones((dim,dim,9)) + 0.01* np.random.randn(dim,dim,9)
+        self.ftab=np.zeros((dim,dim,9))
         self.ftab_var = tk.DoubleVar(value=self.ftab)
         self.CANVAS_WIDTH = dim
         self.CANVAS_HEIGHT = dim
@@ -92,7 +93,19 @@ class MecaFluApp:
             
         self.running = True
         for x,y in self.liste_coordonnees:
+            self.obstacle[x+1][y]=True
+            self.obstacle[x-1][y]=True
+            self.obstacle[x+1][y+1]=True
+            self.obstacle[x-1][y-1]=True
             self.obstacle[x][y]=True
+            self.obstacle[x][y+1]=True
+            self.obstacle[x][y-1]=True
+            self.obstacle[x-1][y+1]=True
+            self.obstacle[x+1][y-1]=True
+        self.obstacle[0,:] = True
+        self.obstacle[dim-1,:] = True
+        self.ftab = self.ftab +  0.001* np.random.randn(dim,dim,9)
+        self.ftab[:,:,0] = 2
         unify_density(self.ftab,1.3)
         dict=InitialiserValues(dim,0.1)
         self.tau=dict["tau"]
