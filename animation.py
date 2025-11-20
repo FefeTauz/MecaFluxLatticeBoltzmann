@@ -6,31 +6,36 @@ from matplotlib.colors import Normalize
 from matplotlib.animation import FuncAnimation
 
 def AnimateWithTab(liste_tab_vitesse2D,dt):
-    fig, ax = plt.subplots()
-    normes=norme(liste_tab_vitesse2D[0])
+
+    #Récupère une liste de tableau contenant des tuples (Vx,Vy) et affiche une animation correspondant à l'enchainement des images associées à chaque tableau à l'aide de notre méthode d'étalonnage pour avoir de bonne couleurs
+
+    fig, ax = plt.subplots() #Initialisation de notre fenêtre d'animation
+    normes=norme(liste_tab_vitesse2D[0]) #Calcul du tableau de norme pour la première image
     
-    v_min,v_max= Vitesseetalon(normes,0.2)
+    v_min,v_max= Vitesseetalon(normes,0.2) # On récupère des valeurs permettant de savoir "l'échelle" des vitesses tout au long de la simulation et faire l'étalonnage pour chaque image de l'animation
 
 
     image1=vitesse_vectorielle_a_couleur(normes,v_min,v_max)
     img =ax.imshow(image1)
 
     def init():
+        #Initialisation de l'animation
         img.set_data(image1)
         return (img,)
 
     def update(frame):
+        #fonction renvoyant une image à afficher en fonction d'un indice demandé 
         normes=norme(liste_tab_vitesse2D[frame])
         image_prime= vitesse_vectorielle_a_couleur(normes,v_min,v_max)
         img.set_data(image_prime)
         return (img,)
         
     N=len(liste_tab_vitesse2D)
-    ani = FuncAnimation(fig, update, frames=[i for i in range(N)],interval = dt*1000,
-                        init_func=init, blit=True) #anime l'écoulement
+    ani = FuncAnimation(fig, update, frames=[i for i in range(N)],interval = dt*1000,init_func=init, blit=True) #anime l'écoulement
     plt.show()
 
 def AnimateWithFonctions(tab,FuncForPicture,FuncForUpdate,N,dt):
+    #Animation similaire à la question précédente mais prenant en argument cette fois ci deux fonctions permettant d'initialiser un tableau et de le mettre à jour le tableau pour l'animation
     fig, ax = plt.subplots()
     
     image1=FuncForPicture(tab)
@@ -92,19 +97,5 @@ def tourbillon(
         # C'est une étape intermédiaire pratique
         champ_3d = np.dstack((Vx_array, Vy_array))
         
-        '''# 5. Créer le tableau 2D (N, N) qui contiendra les tuples
-        #    Il DOIT être de type 'object' pour stocker des objets Python (tuples)
-        frame_array_tuples = np.empty((N, N), dtype=object)
-        
-        # 6. Remplir ce tableau 2D avec les tuples
-        #    (C'est l'étape qui crée la structure demandée)
-        #    .flat permet d'itérer sur toutes les cellules
-        #    reshape(-1, 2) transforme le tableau 3D en une liste de paires [Vx, Vy]
-        frame_array_tuples.flat = [tuple(v) for v in champ_3d.reshape(-1, 2)]
-            
-        # 7. Ajouter ce tableau 2D (rempli de tuples) à notre liste'''
         evolution_du_champ.append(champ_3d)
     return evolution_du_champ
-
-
-
