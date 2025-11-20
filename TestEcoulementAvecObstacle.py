@@ -29,14 +29,12 @@ def test(N,dim):
     obstacle[0,:] = True
     obstacle[dim-1,:] = True
 
-    values = InitialiserValues(dim*2,0.1,1)
+    values = InitialiserValues(dim,0.1,1)
 
     f_tab = np.zeros((dim,dim,9))
-    f_tab[:,:,0] = 2
-    for i in range(dim):
-        SetLimitConditionPoiseuille(f_tab,i,dim,values["L"]/2)
-    unify_density(f_tab,1.3)
     f_tab = f_tab +  0.001* np.random.randn(dim,dim,9)
+    f_tab[:,:,0] = 2
+    unify_density(f_tab,1.3)
 
 
 
