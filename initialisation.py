@@ -15,7 +15,7 @@ cxys = np.array([[0,0],[1,0],[0,1],[-1,0],[0,-1],[1,1],[-1,1],[-1,-1],[1,1]])
 
 i_oppose = np.array([0, 3, 4, 1, 2, 7, 8, 5, 6])
 
-def InitialiserValues(dim, width, c = 1, nu = 15.6E-6):
+def InitialiserValeurs(dim, width, c = 1, nu = 15.6E-6):
     dict = {}
     dict["nu"] = nu
     dict["c"] = c
@@ -27,14 +27,14 @@ def InitialiserValues(dim, width, c = 1, nu = 15.6E-6):
     return dict
 
 
-def sum(tab):
+def somme(tab):
     #Calcul de la somme des éléments d'une liste
     x = 0
     for i in tab:
         x = x + i
     return x
 
-def unify_density(f_tab,rho):
+def unifier_densite(f_tab,rho):
     # Une fonction pour normaliser la densité de la distribution des fonctions de densité de particules
     for i in range(9):
         f_tab[:,:,i] = f_tab[:,:,i] * rho / np.sum(f_tab,2)
@@ -42,7 +42,7 @@ def unify_density(f_tab,rho):
 U0 = 0.1
 
 #permet d'imposer une vitesse fixe sur une tranche
-def SetLimitConditionUniform(f_tab, x, dim, h):
+def ConditionLimiteUniforme(f_tab, x, dim, h):
     f0 = f_tab[:, x, 0]
     f1 = f_tab[:, x, 1]
     f2 = f_tab[:, x, 2]
@@ -64,7 +64,7 @@ def SetLimitConditionUniform(f_tab, x, dim, h):
     f_tab[:, x, 8] = f_tab[:, x, 6] + (1/6) * rho * U0
 
 #permet d'imposer une vitesse fixe sur une tranche selon le profil de Poiseuille
-def SetLimitConditionPoiseuille(f_tab, x, dim, h):
+def ConditionLimitePoiseuille(f_tab, x, dim, h):
     f0 = f_tab[:, x, 0]
     f1 = f_tab[:, x, 1]
     f2 = f_tab[:, x, 2]

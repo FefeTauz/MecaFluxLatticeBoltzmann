@@ -143,7 +143,7 @@ class MecaFluApp:
         
         for i in range(10):
             UpdateFonction(self.ftab,self.obstacle,dim,self.values)
-        AnimateWithFonctions(self.ftab,partial(GenerateVitesseTab,obstacle = self.obstacle),partial(UpdateFonction,obstacle = self.obstacle,dim = dim,values = self.values),300,0.01)
+        AnimeAvecFonctions(self.ftab,partial(GenererVitesseTab,obstacle = self.obstacle),partial(UpdateFonction,obstacle = self.obstacle,dim = dim,values = self.values),300,0.01)
 
         
     def stop_simulation(self):
