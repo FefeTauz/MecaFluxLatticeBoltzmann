@@ -6,13 +6,14 @@ from initialisation import *
 from animation import *
 from functools import partial
 
-dim=100
+dim=500
 class MecaFluApp:
     def __init__(self, root):
         self.root = root
         self.root.title("Simulation Mécanique des fluides")
         self.running = False
-        self.DT = 0.02
+        self.DT = 0.01
+        self.pas=5
         self.vitesse = np.zeros((300,dim,dim))
         self.tau=1
         self.id_line=[]
@@ -83,10 +84,10 @@ class MecaFluApp:
         self.liste_coordonnees = []
     
     def colorier_pixel(self,x,y,couleur):
-        self.canvas.create_rectangle(x,y,x+1,y+1,fill=couleur,outline=couleur)
+        self.canvas.create_rectangle(x,y,x+self.pas,y+self.pas,fill=couleur,outline=couleur)
     def vitesse_en_couleur(self):
-        for i in range(dim):
-            for j in range(dim):
+        for i in range(0,dim,self.pas):
+            for j in range(0,dim,self.pas):
                 if not self.obstacle[i][j]:
                     R=int(255*self.vitesse[i][j])
                     B=int(255*(1-self.vitesse[i][j]))
@@ -124,7 +125,7 @@ class MecaFluApp:
             return
         
         self.update_simulation()
-        self.root.after(int(self.DT * 1000), self.animate)
+        self.root.after(int(self.DT * 100), self.animate)
 if __name__ == "__main__":
     root = tk.Tk()
     app = MecaFluApp(root)
