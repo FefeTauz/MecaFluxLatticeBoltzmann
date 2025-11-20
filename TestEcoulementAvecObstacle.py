@@ -29,7 +29,10 @@ def test(N,dim):
     obstacle[0,:] = True
     obstacle[dim-1,:] = True
 
-    values = InitialiserValues(dim,0.1,1)
+    values = InitialiserValues(dim,1,1)
+
+    print("Re =",0.1*(40*values["L"]/dim)*values["nu"])
+    print("tau =",values["tau"])
 
     f_tab = np.zeros((dim,dim,9))
     f_tab = f_tab +  0.001* np.random.randn(dim,dim,9)
@@ -38,7 +41,7 @@ def test(N,dim):
 
 
 
-    for i in range(10):
+    for i in range(200):
         UpdateFonction(f_tab,obstacle,dim,values)
     AnimateWithFonctions(f_tab,partial(GenerateVitesseTab,obstacle = obstacle),partial(UpdateFonction,obstacle = obstacle,dim = dim,values = values),N,0.01)
 
