@@ -9,6 +9,14 @@ def GenerateVitesseTab(f_tab,obstacle):
     vitesse[obstacle] = 0
     return vitesse
 
+def GenerateCurlTab(f_tab,obstacle):
+    ux = np.sum(f_tab*cxs,2)
+    uy = np.sum(f_tab*cys,2)
+    dfydx = ux[2:,1:-1] - ux[0:-2,1:-1]
+    dfxdy = uy[1:-1,2:] - uy[1:-1,0:-2]
+    curl = dfydx - dfxdy
+    return curl
+
 def UpdateFonction(f_tab,obstacle,dim,values):
     next_stape(f_tab,obstacle,0.56)
     SetLimitConditionPoiseuille(f_tab,0,dim,values["L"])
@@ -23,15 +31,15 @@ def test(N,dim):
     obstacle = np.zeros((dim,dim), dtype = bool)
     for x in range(dim):
        for y in range(dim):
-           if sqrdistance(x,y,dim/2,dim/2) < rayon*rayon:
-               obstacle[x,y] = True
+           if sqrdistance(x,y,dim/4,dim/2) < rayon*rayon:
+               obstacle[y,x] = True
 
     obstacle[0,:] = True
     obstacle[dim-1,:] = True
 
-    values = InitialiserValues(dim,1,1)
+    values = InitialiserValues(dim,0.3,1)
 
-    print("Re =",0.1*(40*values["L"]/dim)*values["nu"])
+    print("Re =",U0*values["L"]/values["nu"])
     print("tau =",values["tau"])
 
     f_tab = np.zeros((dim,dim,9))
@@ -43,7 +51,7 @@ def test(N,dim):
 
     for i in range(200):
         UpdateFonction(f_tab,obstacle,dim,values)
-    AnimateWithFonctions(f_tab,partial(GenerateVitesseTab,obstacle = obstacle),partial(UpdateFonction,obstacle = obstacle,dim = dim,values = values),N,0.01)
+    AnimateWithFonctions(f_tab,partial(GenerateCurlTab,obstacle = obstacle),partial(UpdateFonction,obstacle = obstacle,dim = dim,values = values),N,0.01)
 
     
 test(300,200)
