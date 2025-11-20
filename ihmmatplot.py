@@ -8,8 +8,8 @@ from functools import partial
 
 def UpdateFonction(f_tab,obstacle,dim,values):
     next_stape(f_tab,obstacle,values["tau"])
-    SetLimitConditionPoiseuille(f_tab,0,dim,values["L"])
-    SetLimitConditionPoiseuille(f_tab,dim-1,dim,values["L"])
+    ConditionLimitePoiseuille(f_tab,0,dim,values["L"])
+    ConditionLimitePoiseuille(f_tab,dim-1,dim,values["L"])
 
 dim=200
 class MecaFluApp:
@@ -136,14 +136,14 @@ class MecaFluApp:
         self.obstacle[dim-1,:] = True
         self.ftab = self.ftab +  0.001* np.random.randn(dim,dim,9)
         self.ftab[:,:,0] = 2
-        unify_density(self.ftab,1.3)
-        dict=InitialiserValues(dim,0.1)
+        unifier_densite(self.ftab,1.3)
+        dict=InitialiserValeurs(dim,0.1)
         self.tau=dict["tau"]
-        self.values = InitialiserValues(dim,0.1,1)
+        self.values = InitialiserValeurs(dim,0.1,1)
         
         for i in range(10):
             UpdateFonction(self.ftab,self.obstacle,dim,self.values)
-        AnimateWithFonctions(self.ftab,partial(GenerateVitesseTab,obstacle = self.obstacle),partial(UpdateFonction,obstacle = self.obstacle,dim = dim,values = self.values),300,0.01)
+        AnimeAvecFonctions(self.ftab,partial(GenererVitesseTab,obstacle = self.obstacle),partial(UpdateFonction,obstacle = self.obstacle,dim = dim,values = self.values),300,0.01)
 
         
     def stop_simulation(self):
