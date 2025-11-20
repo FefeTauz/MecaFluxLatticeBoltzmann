@@ -34,7 +34,7 @@ def sum(tab):
         x = x + i
     return x
 
-def unifier_densite(f_tab,rho):
+def unify_density(f_tab,rho):
     # Une fonction pour normaliser la densité de la distribution des fonctions de densité de particules
     for i in range(9):
         f_tab[:,:,i] = f_tab[:,:,i] * rho / np.sum(f_tab,2)
