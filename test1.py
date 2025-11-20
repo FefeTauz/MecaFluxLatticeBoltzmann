@@ -32,10 +32,10 @@ def test1(N,dim):
     f_tab = np.ones((dim,dim,9)) + 0.01* np.random.randn(dim,dim,9)
     f_tab[:,:,4] = 2.3
 
-    unifier_densite(f_tab,1.3) 
+    unify_density(f_tab,1.3) 
 
     AnimateWithFonctions(f_tab,partial(GenerateVitesseTab,obstacle = obstacle),partial(next_stape,obstacle = obstacle,tau = 0.53),N,0.05)
 
     
         
-test1(300,200)
+test1(300,100)
