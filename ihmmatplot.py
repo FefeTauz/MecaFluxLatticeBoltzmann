@@ -13,7 +13,15 @@ class MecaFluApp:
         self.root = root
         self.root.title("Simulation Mécanique des fluides")
         self.running = False
+        self.menu_barre=tk.Menu(root)
+        self.root.config(menu=self.menu_barre)
+        self.menu_forme=tk.Menu(self.menu_barre,tearoff=0)
+        self.menu_barre.add_cascade(label="Forme",menu=self.menu_forme)
+        self.menu_cercle=tk.Menu(self.menu_forme,tearoff=0)
+        self.menu_forme.add_cascade(label="Cercle",menu=self.menu_cercle)
+        self.menu_cercle.add_command(label="cerlce",command=self.appuie_cercle)
         self.DT = 1
+        self.cercle=[]
         self.pas=1
         self.vitesse = np.zeros((300,dim,dim))
         self.tau=1
@@ -51,6 +59,23 @@ class MecaFluApp:
         
         btn_vider = tk.Button(self.control_frame, text="Vider la Toile", command=self.vider_toile)
         btn_vider.pack(side=tk.LEFT, padx=10, pady=5)
+    def creer_dessin(self,event):
+        rayon=10
+        centre_x= event.x
+        centre_y=event.y
+        xsup=centre_x - rayon
+        ysup = centre_y - rayon
+        xinf=centre_x + rayon
+        yinf = centre_y + rayon
+        self.canvas.create_oval(xsup,ysup,xinf,yinf,fill="black")
+        for x in range(centre_x-rayon,centre_x+rayon):
+            for y in range(centre_y-rayon,centre_y+rayon):
+                distancecarre=(x-centre_x)**2 + (y-centre_y)**2
+                if distancecarre<=rayon**2:
+                    self.obstacle[x][y]= True
+    def appuie_cercle(self):
+        self.canvas.bind('<Button-1>',self.creer_dessin)
+    
     def commencer_dessin(self, event):
         """ Stocke les coordonnées initiales du clic. """
         self.x_precedent = event.x
@@ -93,15 +118,16 @@ class MecaFluApp:
             
         self.running = True
         for x,y in self.liste_coordonnees:
-            self.obstacle[x+1][y]=True
-            self.obstacle[x-1][y]=True
-            self.obstacle[x+1][y+1]=True
-            self.obstacle[x-1][y-1]=True
-            self.obstacle[x][y]=True
-            self.obstacle[x][y+1]=True
-            self.obstacle[x][y-1]=True
-            self.obstacle[x-1][y+1]=True
-            self.obstacle[x+1][y-1]=True
+            for i in range(3):
+                self.obstacle[x+i][y]=True
+                self.obstacle[x-i][y]=True
+                self.obstacle[x+i][y+i]=True
+                self.obstacle[x-i][y-i]=True
+                self.obstacle[x][y]=True
+                self.obstacle[x][y+i]=True
+                self.obstacle[x][y-i]=True
+                self.obstacle[x-i][y+i]=True
+                self.obstacle[x+i][y-i]=True
         self.obstacle[0,:] = True
         self.obstacle[dim-1,:] = True
         self.ftab = self.ftab +  0.001* np.random.randn(dim,dim,9)
