@@ -6,14 +6,14 @@ from initialisation import *
 from animation import *
 from functools import partial
 
-dim=500
+dim=50
 class MecaFluApp:
     def __init__(self, root):
         self.root = root
         self.root.title("Simulation Mécanique des fluides")
         self.running = False
-        self.DT = 0.01
-        self.pas=5
+        self.DT = 1
+        self.pas=1
         self.vitesse = np.zeros((300,dim,dim))
         self.tau=1
         self.id_line=[]
@@ -112,7 +112,10 @@ class MecaFluApp:
         self.running = True
         for x,y in self.liste_coordonnees:
             self.obstacle[x][y]=True
-        unify_density(self.ftab,1.3) 
+        unify_density(self.ftab,1.3)
+        dict=InitialiserValues(dim,0.1)
+        self.tau=dict["tau"]
+        self.DT=dict["Delta_t"]
         self.animate()
         
     def stop_simulation(self):
@@ -125,7 +128,7 @@ class MecaFluApp:
             return
         
         self.update_simulation()
-        self.root.after(int(self.DT * 100), self.animate)
+        self.root.after(int(self.DT), self.animate)
 if __name__ == "__main__":
     root = tk.Tk()
     app = MecaFluApp(root)
