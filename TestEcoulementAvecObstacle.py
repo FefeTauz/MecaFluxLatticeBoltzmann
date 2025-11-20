@@ -37,9 +37,9 @@ def test(N,dim):
     obstacle[0,:] = True
     obstacle[dim-1,:] = True
 
-    values = InitialiserValues(dim,0.3,1)
+    values = InitialiserValues(dim,0.1,1)
 
-    print("Re =",U0*values["L"]/values["nu"])
+    print("Re =",U0*(rayon*2*values["L"]/dim)/values["nu"])
     print("tau =",values["tau"])
 
     f_tab = np.zeros((dim,dim,9))
@@ -49,7 +49,7 @@ def test(N,dim):
 
 
 
-    for i in range(200):
+    for i in range(500):
         UpdateFonction(f_tab,obstacle,dim,values)
     AnimateWithFonctions(f_tab,partial(GenerateCurlTab,obstacle = obstacle),partial(UpdateFonction,obstacle = obstacle,dim = dim,values = values),N,0.01)
 
