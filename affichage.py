@@ -69,7 +69,8 @@ def affichage_densite_vectorielle(masse_volumique, nom_colormap='jet', mode_coul
 
 def Vitesseetalon(normes,p):
     
-    #Cette fonction renvoie les vitesses minimales et maximales d'un tableau de normes de vitesses à un facteur 1-p/1+p près pour effectuer un étalonnage
+    #Cette fonction renvoie les vitesses minimales et maximales d'un tableau de normes 
+    # de vitesses à un facteur 1-p/1+p près pour effectuer un étalonnage
 
     v_min = np.min(normes)*(1-p)
     v_max = np.max(normes)*(1+p)
