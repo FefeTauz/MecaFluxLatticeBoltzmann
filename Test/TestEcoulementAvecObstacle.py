@@ -7,7 +7,7 @@ from animation import *
 from functools import partial
 
 def UpdateFonction(f_tab,obstacle,dim,values):
-    next_stape(f_tab,obstacle,0.56)
+    next_stape(f_tab,obstacle,values["tau"])
     SetLimitConditionPoiseuille(f_tab,0,dim,values["L"])
     SetLimitConditionPoiseuille(f_tab,dim*2-1,dim,values["L"])
     
