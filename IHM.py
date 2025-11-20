@@ -104,7 +104,7 @@ class MecaFluApp:
         self.running = True
         for x,y in self.liste_coordonnees:
             self.obstacle[x][y]=True
-        unifier_densite(self.ftab,1.3) 
+        unify_density(self.ftab,1.3) 
         self.animate()
         
     def stop_simulation(self):
