@@ -5,13 +5,16 @@ from affichage import *
 from initialisation import *
 from animation import *
 from functools import partial
+
 dim=500
 class MecaFluApp:
     def __init__(self, root):
         self.root = root
         self.root.title("Simulation Mécanique des fluides")
         self.running = False
+        self.DT = 0.02
         self.vitesse = np.zeros((300,dim,dim))
+        self.tau=1
         self.vitesse_var = tk.DoubleVar(value=self.vitesse)
         self.obstacle = np.zeros((dim,dim), dtype = bool)
         self.ostacle_var = tk.DoubleVar(value=self.obstacle)
@@ -79,15 +82,19 @@ class MecaFluApp:
         self.canvas.delete("all")
         self.liste_coordonnees = []
     
-    def colorier_pixel(canvas,x,y,couleur):
-        canvas.create_rectangle(x,y,x+1,y+1,fill=couleur,remplissage=couleur)
-    def vitesse_en_couleur(vitesse):
+    def colorier_pixel(self,x,y,couleur):
+        self.canvas.create_rectangle(x,y,x+1,y+1,fill=couleur,remplissage=couleur)
+    def vitesse_en_couleur(self,vitesse):
+        for i in range(dim):
+            for j in range(dim):
+                if not self.obstacle[i][j]:
+                    self.colorier_pixel(i,j,"red")
         
         
-        
-    def update_simulation(self, ftab, obstacle):
-        next_stape(ftab)
-        self.ftab=ftab
+
+    def update_simulation(self):
+        next_stape(self.ftab,self.obstacle,self.tau)
+        self.vitesse_en_couleur(CalculerTableauVitesse(self.ftab,CalculerTableauDensite(self.ftab),self.obstacle))
         
         
     def start_simulation(self):
@@ -108,6 +115,9 @@ class MecaFluApp:
         """Boucle principale de l'animation."""
         if not self.running:
             return
+        
+        self.update_simulation()
+        self.root.after(int(self.DT * 1000), self.animate)
 if __name__ == "__main__":
     root = tk.Tk()
     app = MecaFluApp(root)
