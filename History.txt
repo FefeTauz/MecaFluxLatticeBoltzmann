@@ -19,3 +19,5 @@ mardi 22h00 - 00h27 : Debugage de la partie simulation, optimisation de la vites
 Mecredi 9h-11h30 création de l'interface IHM avec tkinter 
 
 Mercredi 13h45- 17h simulation des écoulements sur une sphere et ensuite sur une forme à dessiner
+
+Jeudi 9h-11h30 amélioration des fonctions utilisant Tkinter, permettant de dessiner des formes et de les soumettre à la simulation
