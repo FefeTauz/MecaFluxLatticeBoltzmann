@@ -5,14 +5,23 @@ from animation import *
 from functools import partial
 
 def GenerateVitesseTab(f_tab,obstacle):
+    #Génère la norme (l'intensité) de la vitesse macroscopique en tout point.
     vitesse = np.sqrt(np.sum(f_tab*cxs,2) ** 2 + np.sum(f_tab*cys,2) ** 2)/np.sum(f_tab,2)
     vitesse[obstacle] = 0
     return vitesse
 
 def sqrdistance(x1,y1,x2,y2):
+    #Retourne la distance au carré entre deux points (x1, y1) et (x2, y2).
     return (x1-x2)**2 + (y1 - y2)**2
 
 def test1(N,dim):
+    """
+    Configure et lance une simulation de test : "Écoulement autour d'un cylindre".
+    
+    Args:
+        N (int): Nombre d'itérations (ou frames) pour l'animation.
+        dim (int): Taille de la grille (dim x dim).
+    """
     rayon = 10
     obstacle = np.zeros((dim,dim), dtype = bool)
     for x in range(dim):
