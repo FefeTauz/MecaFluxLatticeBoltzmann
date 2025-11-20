@@ -13,11 +13,16 @@ def norme(tab):
     normes = np.sqrt(V_carre)
     return normes
 
+def vitesse_vectorielle_tkinter(tab_norme):
+    # Échelle linéaire des normes entre 0 et 1 (0 = lent, 1 = rapide)
+    normalisation = (tab_norme-np.min(tab_norme)) / (np.max(tab_norme)-np.min(tab_norme))
+    return normalisation
+        
 def vitesse_vectorielle_a_couleur(tab_norme,v_min,v_max, nom_colormap='jet', mode_couleur='RVB'):
     
     if v_max == v_min:
         print("Avertissement : Toutes les vitesses sont identiques. Couleurs uniformes.")
-        normalisation = np.full_like(normes, 0.5) 
+        normalisation = np.full_like(tab_norme, 0.5) 
     else:
         # Échelle linéaire des normes entre 0 et 1 (0 = lent, 1 = rapide)
         normalisation = (tab_norme-v_min) / (v_max-v_min)
@@ -26,10 +31,8 @@ def vitesse_vectorielle_a_couleur(tab_norme,v_min,v_max, nom_colormap='jet', mod
     colormap = cm.get_cmap(nom_colormap)
     couleurs_etalon = colormap(normalisation) 
     return couleurs_etalon[:, :, :3]
-    
 
 def affichage_vitesse_vectorielle(tab_norme, nom_colormap='jet', mode_couleur='RVB'):
-
     # Afficher le tableau de couleurs
     plt.figure(figsize=(10, 6))
     plt.title("Visualisation de la vitesse (Rouge = Rapide, Bleu = Lent)")
