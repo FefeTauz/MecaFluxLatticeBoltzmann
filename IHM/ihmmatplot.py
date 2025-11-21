@@ -215,9 +215,32 @@ class MecaFluApp:
     def stop_simulation(self):
         """Arrête la simulation."""
         self.running = False
-        
+
+
+def LancerSimulation(dim):
+    root = tk.Tk()
+    app = MecaFluApp(root,dim)
+    root.mainloop()
 
 if __name__ == "__main__":
+    def submit():
+        try:
+            valeur = int(entry.get())
+        except ValueError:
+            tk.messagebox.showerror("Erreur", "Veuillez entrer un entier valide")
+            return
+        root.destroy()        # ferme la fenêtre
+        LancerSimulation(valeur)  # lance la Simulation
+        
+
     root = tk.Tk()
-    app = MecaFluApp(root,200)
+
+    tk.Label(root, text="Entrez la dimension :").pack(pady=5)
+
+    entry = tk.Entry(root,width=10)
+    entry.pack(pady=5)
+    entry.focus()  # place le curseur dans l'Entry
+
+    tk.Button(root, text="Valider", command=submit).pack(pady=5)
+
     root.mainloop()
