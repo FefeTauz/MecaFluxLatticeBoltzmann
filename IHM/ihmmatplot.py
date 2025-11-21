@@ -10,10 +10,15 @@ from animation import *
 from functools import partial
 from shape_creator import *
 
-def UpdateFonction(f_tab,obstacle,dim,values):
+def UpdateFonctionPoiseuille(f_tab,obstacle,dim,values):
     next_stape(f_tab,obstacle,values["tau"])
     ConditionLimitePoiseuille(f_tab,0,dim,values["L"])
     ConditionLimitePoiseuille(f_tab,dim-1,dim,values["L"])
+
+def UpdateFonctionUniforme(f_tab,obstacle,dim,values):
+    next_stape(f_tab,obstacle,values["tau"])
+    ConditionLimiteUniforme(f_tab,0,dim,values["L"])
+    ConditionLimiteUniforme(f_tab,dim-1,dim,values["L"])
 
 class MecaFluApp:
     def __init__(self, root,dim):
@@ -53,13 +58,24 @@ class MecaFluApp:
         self.menu_affichage.add_radiobutton(label="Vortex",value = 1,variable = self.type_affichage)
         #====================================================
 
+         #Liste de controle du type de flux en entree
+        #====================================================
+        self.menu_flux=tk.Menu(self.menu_barre,tearoff=0)
+        self.menu_barre.add_cascade(label="Ecoulement",menu=self.menu_flux)
+
+        self.type_flux = tk.IntVar(value=0)
+
+        self.menu_flux.add_radiobutton(label="Poiseuille",value = 0,variable = self.type_flux)
+        self.menu_flux.add_radiobutton(label="Uniforme",value = 1,variable = self.type_flux)
+        #====================================================
+
         self.DT = 1
         self.cercle=[]
         self.pas=1
         self.tau=1
         self.id_line=[]
         self.values = {}
-        self.DefinirValeursAvecRe(10)
+        self.DefinirValeursAvecRe(50)
         self.obstacle = np.zeros((self.dim,self.dim), dtype = bool)
         self.ostacle_var = tk.DoubleVar(value=self.obstacle)
         self.ftab=np.zeros((self.dim,self.dim,9))
@@ -104,7 +120,7 @@ class MecaFluApp:
         frame = tk.Frame(self.values_frame)
         frame.pack(pady=5)
 
-        Re = tk.IntVar(value=10)
+        Re = tk.IntVar(value=50)
         Re.trace_add("write",lambda *args: self.DefinirValeursAvecRe(Re.get()))  # appelée à chaque modification
 
         tk.Label(frame, text="Re :").pack(side = tk.TOP)
@@ -185,12 +201,15 @@ class MecaFluApp:
         unifier_densite(self.ftab,1.3)
 
         
-        for i in range(10):
-            UpdateFonction(self.ftab,self.obstacle,self.dim,self.values)
-        if self.type_affichage.get() == 0:
-            AnimeAvecFonctions(self.ftab,partial(GenererVitesseTab,obstacle = self.obstacle),partial(UpdateFonction,obstacle = self.obstacle,dim = self.dim,values = self.values),300,0.01)
+
+        if self.type_affichage.get() == 0 and self.type_flux.get() == 0:
+            AnimeAvecFonctions(self.ftab,partial(GenererVitesseTab,obstacle = self.obstacle),partial(UpdateFonctionPoiseuille,obstacle = self.obstacle,dim = self.dim,values = self.values),300,0.01)
+        elif self.type_affichage.get() == 1 and self.type_flux.get() == 0:
+            AnimeAvecFonctions(self.ftab,partial(GenererCurlTab,obstacle = self.obstacle),partial(UpdateFonctionPoiseuille,obstacle = self.obstacle,dim = self.dim,values = self.values),300,0.01)
+        elif self.type_affichage.get() == 0 and self.type_flux.get() == 1:
+            AnimeAvecFonctions(self.ftab,partial(GenererVitesseTab,obstacle = self.obstacle),partial(UpdateFonctionUniforme,obstacle = self.obstacle,dim = self.dim,values = self.values),300,0.01)
         else:
-            AnimeAvecFonctions(self.ftab,partial(GenererCurlTab,obstacle = self.obstacle),partial(UpdateFonction,obstacle = self.obstacle,dim = self.dim,values = self.values),300,0.01)
+            AnimeAvecFonctions(self.ftab,partial(GenererCurlTab,obstacle = self.obstacle),partial(UpdateFonctionUniforme,obstacle = self.obstacle,dim = self.dim,values = self.values),300,0.01)
 
         
     def stop_simulation(self):
@@ -200,5 +219,5 @@ class MecaFluApp:
 
 if __name__ == "__main__":
     root = tk.Tk()
-    app = MecaFluApp(root,120)
+    app = MecaFluApp(root,200)
     root.mainloop()
