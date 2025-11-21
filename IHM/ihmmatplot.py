@@ -200,7 +200,11 @@ class MecaFluApp:
         self.ftab[:,:,0] = 2
         unifier_densite(self.ftab,1.3)
 
-        
+        for i in range(20):
+            if self.type_flux.get() == 0:
+                UpdateFonctionPoiseuille(self.ftab,self.obstacle,self.dim,self.values)
+            if self.type_flux.get() == 1:
+                UpdateFonctionUniforme(self.ftab,self.obstacle,self.dim,self.values)
 
         if self.type_affichage.get() == 0 and self.type_flux.get() == 0:
             AnimeAvecFonctions(self.ftab,partial(GenererVitesseTab,obstacle = self.obstacle),partial(UpdateFonctionPoiseuille,obstacle = self.obstacle,dim = self.dim,values = self.values),300,0.01)
