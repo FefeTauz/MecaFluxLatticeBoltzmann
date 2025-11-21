@@ -16,4 +16,6 @@ La particularité de ce projet est l'intégration d'une **interface graphique (T
 -Pour lancer une simulation en dessinant la forme d'un obstacle: Executer le fichier ihmmatplot.py.
 Il s'agit de visualiser le champ de vitesse en 2D pour un écoulement de poiseuille (Fluide dans un cylindre) avec un obstacle choisi par l'utilisateur au centre de la fenêtre
 
--Pour lancer une simulation permettant de visualiser un champ de vitesse pour un écoulement de poiseuille avec une sphère parfaite comme obstacle: Executer le fichier TestEcoulementPoiseuille.py
+-Pour lancer une simulation permettant de visualiser un champ de vitesse pour un écoulement de poiseuille avec une sphère parfaite comme obstacle: Executer le fichier TestEcoulementAvecObstacle.py
+
+-Pour visualiser la courbe v(r) pour un écoulement de poiseuille, Executer le fichier TestProfilPoiseuille.py
